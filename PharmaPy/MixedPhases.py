@@ -519,7 +519,7 @@ class SlurryStream(Slurry):
 
 
 class Cake:
-    def __init__(self, z_external=None, num_discr=50, saturation=None):
+    def __init__(self, z_external=None, num_discr=50, saturation=None, alpha=None):
         """ Create a cake object.
 
         Parameters
@@ -533,6 +533,9 @@ class Cake:
         saturation : array, optional
             Array of size N (N = num_discr). Volumetric liquid uptake 
             in each spatial node of the cake. The default is None.
+        alpha : float, optional
+            Specific cake resistance [m/kg]. If omitted, calculate it from
+            the solid phase and porosity.
 
         Returns
         -------
@@ -551,6 +554,7 @@ class Cake:
         else:
             self.saturation = saturation
 
+        self._specified_alpha = alpha
         self.mass_concentr = None
 
     @property
@@ -570,6 +574,9 @@ class Cake:
         self.num_species = self.Liquid_1.num_species
 
     def get_alpha(self):
+        if self._specified_alpha is not None:
+            return self._specified_alpha
+
         csd = self.Solid_1.distrib
         porosity = self.porosity
         rho_sol = self.Solid_1.getDensity()

@@ -99,6 +99,7 @@ class TestFlowsheets(unittest.TestCase):
               }
         run_kwargs = make_non_verbose(run_kwargs)
         flst.SolveFlowsheet(kwargs_run=run_kwargs, verbose=False)
+        self.assertEqual(flst.F01.Outlet.alpha, alpha)
         print('B-BC-FILT flowsheet simulation complete')
         
         

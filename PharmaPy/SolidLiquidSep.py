@@ -908,7 +908,7 @@ class Filter:
         liquid_cake = copy.deepcopy(self.Liquid_1)
         liquid_cake.updatePhase(mass=self.massProf[-1, 1])  # TODO: the other outlet
 
-        self.Outlet = Cake()
+        self.Outlet = Cake(alpha=self.params[0])
         self.Outlet.Phases = (liquid_cake, solid_cake)
 
         self.outputs = np.concatenate(([states[-1, 1], self.Liquid_1.temp],
